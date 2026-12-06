@@ -1096,7 +1096,10 @@ pub fn configure_reader(reader: &IMFSourceReader, domain: &AdapterDomain) -> Res
     format.width = width;
     format.height = height;
     format.profile = unsafe { native.GetUINT32(&MF_MT_MPEG2_PROFILE) }.unwrap_or(0);
-    let (rate, denominator) = capability::mf_ratio(&native, &MF_MT_FRAME_RATE)?;
+    let (rate, denominator) = capability::mf_ratio(&native, &MF_MT_FRAME_RATE)
+        .ok()
+        .filter(|&(n, d)| n > 0 && d > 0)
+        .unwrap_or((30, 1));
     format.rate = rate;
     format.denominator = denominator;
     let profile = capability::decoder_profile(&codec);

@@ -3102,7 +3102,14 @@ impl App {
             self.job("restore", false);
         } else if id == REMOVE_ITEM {
             if let Some(index) = self.selected_library() {
+                let removed_path = self
+                    .library
+                    .entries
+                    .get(index)
+                    .map(|entry| text(entry, "path", ""))
+                    .unwrap_or_default();
                 let selected = self.library.find(&self.path) == Some(index);
+                let was_active = !removed_path.is_empty() && removed_path == self.current_asset;
                 self.library.remove(index);
                 if selected {
                     self.path.clear();
@@ -3113,6 +3120,9 @@ impl App {
                 }
                 self.refresh_library();
                 self.enabled();
+                if was_active && self.running {
+                    self.job("restore", false);
+                }
             }
         }
         self.repaint();

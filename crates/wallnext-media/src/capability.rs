@@ -219,26 +219,17 @@ pub fn rejection(media_type: &windows::Win32::Media::MediaFoundation::IMFMediaTy
         || width == 0
         || height == 0
         || width > 7680
-        || height > 4320
+        || height > 7680
         || u64::from(width) * u64::from(height) > 7680 * 4320
     {
         return Err(Error::new("Video exceeds maximum pixel budget"));
     }
-    let mut numerator = 0u32;
-    let mut denominator = 0u32;
-    if mf_ratio(media_type, &MF_MT_FRAME_RATE)
-        .map(|(n, d)| {
-            numerator = n;
-            denominator = d;
-        })
-        .is_err()
-        || denominator == 0
-        || numerator == 0
-        || u64::from(numerator) > 240 * u64::from(denominator)
-    {
-        return Err(Error::new(
-            "Missing/invalid timing or nominal frame rate outside 1..240 FPS",
-        ));
+    if let Ok((numerator, denominator)) = mf_ratio(media_type, &MF_MT_FRAME_RATE) {
+        if numerator > 0 && denominator > 0 && u64::from(numerator) > 240 * u64::from(denominator) {
+            return Err(Error::new(
+                "Missing/invalid timing or nominal frame rate outside 1..240 FPS",
+            ));
+        }
     }
     let _profile = unsafe { media_type.GetUINT32(&MF_MT_MPEG2_PROFILE) }.unwrap_or(0);
     if !progressive_interlace(unsafe { media_type.GetUINT32(&MF_MT_INTERLACE_MODE) }.ok()) {

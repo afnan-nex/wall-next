@@ -453,8 +453,14 @@ pub fn make_preview(video: &Path, image: &Path) -> Result<Json> {
         if let Ok((numerator, denominator_value)) =
             capability::mf_ratio(&created_native, &MF_MT_FRAME_RATE)
         {
-            rate = numerator;
-            denominator = denominator_value;
+            if numerator > 0 && denominator_value > 0 {
+                rate = numerator;
+                denominator = denominator_value;
+            }
+        }
+        if rate == 0 || denominator == 0 {
+            rate = 30;
+            denominator = 1;
         }
         if let Ok(duration) = unsafe {
             created.GetPresentationAttribute(MF_SOURCE_READER_MEDIASOURCE.0 as u32, &MF_PD_DURATION)
@@ -656,7 +662,10 @@ pub fn optimization_plan(
     let native =
         unsafe { reader.GetNativeMediaType(MF_SOURCE_READER_FIRST_VIDEO_STREAM.0 as u32, 0) }?;
     let (mut width, mut height) = capability::mf_size(&native, &MF_MT_FRAME_SIZE)?;
-    let (rate, denominator) = capability::mf_ratio(&native, &MF_MT_FRAME_RATE)?;
+    let (rate, denominator) = capability::mf_ratio(&native, &MF_MT_FRAME_RATE)
+        .ok()
+        .filter(|&(n, d)| n > 0 && d > 0)
+        .unwrap_or((30, 1));
     if width == 0
         || height == 0
         || width > 3840
