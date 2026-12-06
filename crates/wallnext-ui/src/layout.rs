@@ -390,8 +390,8 @@ pub fn layout(width: f32, height: f32, page: i32, inspector_tab: i32) -> Scene {
     let apply_x = pause_x - 8.0 - 118.0;
     let status_w = (apply_x - 16.0 - 100.0).max(120.0);
 
-    put(108, Pane::Shell, 100.0, footer_y + 15.0, status_w, 20.0);
-    put(109, Pane::Shell, 100.0, footer_y + 37.0, status_w, 20.0);
+    put(108, Pane::Shell, 100.0, footer_y + 10.0, status_w, 18.0);
+    put(109, Pane::Shell, 100.0, footer_y + 30.0, status_w, 18.0);
     put(101, Pane::Shell, apply_x, foot_btn_y, 118.0, 38.0);
     put(102, Pane::Shell, pause_x, foot_btn_y, 92.0, 38.0);
     put(103, Pane::Shell, stop_x, foot_btn_y, 96.0, 38.0);

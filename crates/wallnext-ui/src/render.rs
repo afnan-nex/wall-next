@@ -565,7 +565,7 @@ pub fn shell(c: &mut Canvas, s: &Scene, v: &View) {
     }
     c.dot(
         86.0,
-        s.footer_y + 25.0,
+        s.footer_y + 20.0,
         3.5,
         if v.busy || v.playing || !v.error.is_empty() {
             WHITE
@@ -574,6 +574,14 @@ pub fn shell(c: &mut Canvas, s: &Scene, v: &View) {
         } else {
             FAINT
         },
+    );
+    c.label(
+        "Made with \u{2764}\u{FE0F} by AFNAN",
+        Rect::new(100.0, s.footer_y + 50.0, 260.0, 16.0),
+        10.5,
+        MUTED,
+        false,
+        false,
     );
 
     // Unified page header spanning cleanly above both Center and Right columns
