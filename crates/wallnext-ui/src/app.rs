@@ -4518,6 +4518,9 @@ impl App {
             self.refresh_library();
             self.save();
         }
+        if matches!(result.action.as_str(), "preview" | "apply") {
+            wallnext_win::process::trim_working_set();
+        }
         self.enabled();
         if (result.action == "apply" || result.action == "settings") && result.error.is_empty() {
             unsafe {

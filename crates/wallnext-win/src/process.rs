@@ -212,6 +212,17 @@ pub fn sample_current() -> Option<ProcessSample> {
     sample_process(unsafe { windows::Win32::System::Threading::GetCurrentProcess() })
 }
 
+pub fn trim_working_set() {
+    unsafe {
+        let _ = windows::Win32::System::Memory::SetProcessWorkingSetSizeEx(
+            windows::Win32::System::Threading::GetCurrentProcess(),
+            usize::MAX,
+            usize::MAX,
+            windows::Win32::System::Memory::SETPROCESSWORKINGSETSIZEEX_FLAGS(0),
+        );
+    }
+}
+
 #[allow(dead_code)]
 pub fn open_for_sample(pid: u32) -> Option<OwnedHandle> {
     let handle = hr(

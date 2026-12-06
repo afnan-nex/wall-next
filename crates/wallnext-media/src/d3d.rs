@@ -231,6 +231,7 @@ impl AdapterDomain {
         if let Ok(dxgi) = self.device.cast::<IDXGIDevice3>() {
             unsafe { dxgi.Trim() };
         }
+        wallnext_win::process::trim_working_set();
     }
 
     pub fn complete(&self, query: Option<&ID3D11Query>) -> Result<bool> {

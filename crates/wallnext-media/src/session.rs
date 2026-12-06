@@ -1835,10 +1835,11 @@ impl MediaOwner {
                 .into();
                 let mut attributes: Option<IMFAttributes> = None;
                 hr(
-                    unsafe { MFCreateAttributes(&mut attributes, 4) },
+                    unsafe { MFCreateAttributes(&mut attributes, 5) },
                     "MF attributes",
                 )?;
                 let attributes = attributes.ok_or_else(|| Error::new("MF attributes"))?;
+                let _ = unsafe { attributes.SetUINT32(&MF_LOW_LATENCY, 1) };
                 let callback_unknown: windows::core::IUnknown =
                     callback_interface.cast().map_err(|error| {
                         Error::new(format!("async callback HRESULT={}", error.code().0 as u32))
@@ -1964,6 +1965,7 @@ impl MediaOwner {
             },
         );
         native.check_budget()?;
+        native.trim();
         self.domains.push(DomainState {
             lease,
             native: Some(native),
