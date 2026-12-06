@@ -29,7 +29,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=WALLNEXT_SUPPORT");
     println!("cargo:rerun-if-changed=../../release/identity.json");
 
-    let version = std::env::var("WALLNEXT_VERSION").unwrap_or_else(|_| "2.0.0".into());
+    let version = std::env::var("WALLNEXT_VERSION").unwrap_or_else(|_| "2.0.1".into());
     let commit =
         std::env::var("WALLNEXT_COMMIT").unwrap_or_else(|_| git(&["rev-parse", "HEAD"], &root));
     let mut author = String::from("AFNAN (@afnan-nex)");

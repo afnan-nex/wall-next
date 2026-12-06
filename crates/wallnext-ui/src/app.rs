@@ -4289,7 +4289,9 @@ impl App {
 
     fn apply_output(&self) -> String {
         if self.selected_output == PRIMARY_TARGET {
-            PRIMARY_TARGET.to_string()
+            resolve_target(PRIMARY_TARGET, "", &self.outputs, self.outputs.len() == 1)
+                .map(|mapping| mapping.monitor.clone())
+                .unwrap_or_else(|| PRIMARY_TARGET.to_string())
         } else {
             self.selected_output.clone()
         }

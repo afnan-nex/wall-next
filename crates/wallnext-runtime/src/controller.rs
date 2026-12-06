@@ -1791,8 +1791,23 @@ impl Controller {
             "set-video" if !command.output.is_empty() && self.config.kind == "video" => {
                 let mut assignments = self.active_assignments();
                 let mut assignment = OutputAssignment::default();
-                assignment.monitor = command.output.clone();
-                assignment.identity = command.identity.clone();
+                if let Some(mapping) = wallnext_core::output_selection::resolve_target(
+                    &command.output,
+                    &command.identity,
+                    &self.topology.outputs,
+                    self.topology.outputs.len() == 1,
+                ) {
+                    assignment.monitor = mapping.monitor.clone();
+                    assignment.identity = mapping.stable_identity.clone();
+                    if mapping.primary {
+                        assignments.retain(|old| {
+                            old.monitor != wallnext_core::output_selection::PRIMARY_TARGET
+                        });
+                    }
+                } else {
+                    assignment.monitor = command.output.clone();
+                    assignment.identity = command.identity.clone();
+                }
                 assignment.path = command.path.clone();
                 assignment.poster = command.poster.clone();
                 assignment.fit = command.fit.clone();
