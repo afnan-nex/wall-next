@@ -3109,7 +3109,8 @@ impl App {
                     .map(|entry| text(entry, "path", ""))
                     .unwrap_or_default();
                 let selected = self.library.find(&self.path) == Some(index);
-                let was_active = !removed_path.is_empty() && removed_path == self.current_asset;
+                let was_active = !removed_path.is_empty()
+                    && wallnext_win::strings::eq_ignore_case(&removed_path, &self.current_asset);
                 self.library.remove(index);
                 if selected {
                     self.path.clear();
