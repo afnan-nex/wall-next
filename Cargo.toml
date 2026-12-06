@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wallnext-core",
+    "crates/wallnext-win",
+    "crates/wallnext-media",
+    "crates/wallnext-runtime",
+    "crates/wallnext-ui",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = ""
+authors = ["AFNAN (@afnan-nex)"]
+
+[workspace.dependencies]
+wallnext-core = { path = "crates/wallnext-core" }
+wallnext-win = { path = "crates/wallnext-win" }
+wallnext-media = { path = "crates/wallnext-media" }
+windows = { version = "0.62.2", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+[profile.release.package."*"]
+opt-level = 3
+
+[workspace.lints.clippy]
+field_reassign_with_default = "allow"
+needless_range_loop = "allow"

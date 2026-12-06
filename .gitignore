@@ -1,0 +1,11 @@
+/target/
+/dist/
+/video_studio/
+*.obj
+*.pdb
+WallNext-*-Setup.exe
+WallNext-*-Setup.exe.json
+WallNext-*-Setup.rar
+WallNext-*-windows-x64.zip
+WallNext-*-Launch-Promo-*.mp4
+!docs/media/*.mp4
